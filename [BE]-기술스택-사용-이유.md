@@ -2,3 +2,34 @@
 <div align="center">
 <img width="765" alt="image" src="https://github.com/wooyong99/pser/assets/85385921/c4d0a655-76cb-4cde-9123-dd7436906462">
 </div>
+
+## Java 17 & Spring Boot 3.2
+- 프레임워크 지원 기간을 비교해봤을 때 추후 마이그레이션 비용을 고려하여 최신 버전이 Spring Boot 3.2.4 사용했습니다.
+- Spring Boot 3.0 부터는 Spring Framework 6.0 이상의 버전을 사용하고, Java 17 이상의 버전만 호환하기 때문에 Java 17을 사용했습니다.
+
+## JPA & QueryDsl
+- 추후 확장성을 고려하였을 때 DB에 종속이지 않은 JPA로 비즈니스 로직을 구성하는게 좋다고 판단했습니다.
+- JPA와 함께 QueryDsl을 사용한다면 동적 쿼리 작성과 복잡한 쿼리를 다룸에 있어서도 좋은 개발 효율을 볼 수 있다고 판단했습니다.
+- JDBC vs JPQL vs Criteria vs QueryDsl
+  - JDBC : 비표준, JPA 캐싱 기능 사용 불가, 쿼리 하드 코딩
+  - JPQL : JPA 표준이지만 쿼리 하드코딩
+  - Criteria : JPA 표준, 쿼리 하드코딩을 하지 않고 런타임 전 실수 예방을 할 수 있지만, 문법이 장황하고 복잡
+  - QueryDsl : 비표준이지만 JPA 표준인 Criteria를 래핑한 라이브러리로서 Criteria를 추상화 한 직관적 인터페이스 제공
+
+## Spring Cloud
+- MSA 환경에서 클라이언트 요청을 알맞은 마이크로 서비스로 라우팅하는 API 게이트웨이 역할로서 좋다고 판단하여 사용했습니다. 
+
+## H2
+- H2는 메모리에서 실행될 수 있어 실행속도가 빠르다는 점을 고려하여 사용했습니다.
+- 내장형 데이터베이스로, 별도의 데이터베이스 서버 설정이나 관리가 필요 없어 테스트 코드 작성 시 유용하다고 판단하여 사용했습니다.
+개발 단계에서 간단하게 In-Memory DB를 사용하기 위해 도입했습니다.
+
+## MySQL
+- 팀원들이 가장 많이 사용해보고 익숙하다는 점을 고려해서 사용했습니다.
+- 무료료 사용할 수 있는 데이터베이스라는 점을 고려해서 사용했습니다.
+
+## Redis
+
+## Kafka
+
+
