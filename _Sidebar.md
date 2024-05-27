@@ -1,6 +1,6 @@
 # 피서
 ## 🏠 메인페이지
-- Git 브랜치 전략
+- [Git 브랜치 전략](https://github.com/wooyong99/pser/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)
 
 ## 팀 문화 및 컨벤션
 - 팀 컨벤션
