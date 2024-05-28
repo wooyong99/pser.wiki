@@ -1,14 +1,14 @@
 # 피서
 ## 🏠 메인페이지
-
+- [기능 명세서](https://github.com/wooyong99/pser/wiki/%EA%B8%B0%EB%8A%A5-%EB%AA%85%EC%84%B8%EC%84%9C)
 - [Git 브랜치 전략](https://github.com/wooyong99/pser/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)
 
 
-## 백엔드
+## 🍗 백엔드
 - [[BE] 코드 컨벤션](https://github.com/wooyong99/pser/wiki/%5BBE%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [[BE] 기술 스택 및 사용이유](https://github.com/wooyong99/pser/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0)
 - [[BE] ERD](https://github.com/wooyong99/pser/wiki/%5BBE%5D-ERD)
 
-## 프론트엔드
+## 🎨 프론트엔드
 - [[FE] 코드 컨벤션](https://github.com/wooyong99/pser/wiki/%5BFE%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [[FE] 기술 스택 및 사용이유](https://github.com/wooyong99/pser/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0)
