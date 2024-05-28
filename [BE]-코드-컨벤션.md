@@ -18,20 +18,20 @@ package com.pser.domi (o)
 package com.pser.domain_module (x)
 package com.pser.domainController (o)
 ```
-패키지 이름은 가능하면 소문자로 짓는다. 
-_는 사용하지 않으며, 불가피하게 연결된 단어를 사용해야하는 경우는 camelCase로 표현한다.
+- 패키지 이름은 가능하면 `소문자`로 짓는다. 
+- _는 사용하지 않으며, 불가피하게 연결된 단어를 사용해야하는 경우는 `camelCase`로 표현한다.
 
 #### 상태 정보 변수
 ```java
 private boolean isXXX;
 ```
-상태에 대한 정보를 표현할 때는 isXXX로 네이밍을 짓는다.
+- 상태에 대한 정보를 표현할 때는 `isXXX`로 네이밍을 짓는다.
 
 #### Repository 이름
 ```java
 public interface XXXDao {}
 ```
-Domain구조를 따르면서 Repository 계층은 Dao로 네이밍을 짓는다.
+- Domain구조를 따르면서 Repository 계층은 `XXXDao`로 네이밍을 짓는다.
 
 #### Repository Custom Interface
 ```java
@@ -41,5 +41,5 @@ public interface TestDaoCustom {}
 
 public interface TestDaoImpl implements TestDaoCustom {}
 ```
-QueryDsl을 사용하기 위해 새로운 커스텀 interface를 생성할 때, Repository 이름에 Custom을 붙여 네이밍을 짓는다.
-커스텀 interface를 구현 클래스는 Repository 이름에 Impl을 붙여 네이밍을 짓는다. 
+- QueryDsl을 사용하기 위해 새로운 커스텀 interface를 생성할 때, Repository 이름에 `XXXDaoCustom`을 붙여 네이밍을 짓는다.
+- 커스텀 interface를 구현 클래스는 Repository 이름에 `XXXDaoImpl`을 붙여 네이밍을 짓는다. 
