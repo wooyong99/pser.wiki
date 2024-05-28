@@ -43,3 +43,16 @@ public interface TestDaoImpl implements TestDaoCustom {}
 ```
 - QueryDsl을 사용하기 위해 새로운 커스텀 interface를 생성할 때, Repository 이름에 `XXXDaoCustom`을 붙여 네이밍을 짓는다.
 - 커스텀 interface를 구현 클래스는 Repository 이름에 `XXXDaoImpl`을 붙여 네이밍을 짓는다. 
+
+#### 코드 편리성 라이브러리 : Lombok
+- Builder 패턴, Getter 메서드, 빈 생성자에 대해서는 Lombok 어노테이션으로 대체합니다.
+  - 반복적인 코드 사용을 줄여 코드 편의와 가독성을 높이기 위함.
+
+#### 클래스 내용 순서
+1. 상수
+2. 멤버 변수 (필드)
+3. 생성자
+4. 정적 팩토리 메서드
+5. 일반 메서드
+6. Getter
+7. equals & hasCode
