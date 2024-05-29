@@ -1,4 +1,4 @@
-## [BE] 기술스택 및 사용 이유
+# [BE] 기술스택 및 사용 이유
 <div align="center">
 <img width="765" alt="image" src="https://github.com/wooyong99/pser/assets/85385921/bfbcd628-68b4-42f2-9ccb-6189d437caa9">
 </div>
