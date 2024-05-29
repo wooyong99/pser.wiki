@@ -1,4 +1,4 @@
-## [BE] 코드 컨벤션
+# [BE] 코드 컨벤션
 [우아한테크코스 Java Style Guide](https://github.com/woowacourse/woowacourse-docs/tree/main/styleguide/java)를 기준으로 작성했습니다.
 
 #### Domain 구조
