@@ -3,19 +3,13 @@
 <img width="765" alt="image" src="https://github.com/wooyong99/pser/assets/85385921/bfbcd628-68b4-42f2-9ccb-6189d437caa9">
 </div>
 
-
-
-## 추가 사항
-r2dbc, elastic search, spring webflux, quartz
+<br>
 
 ## Java 17 & Spring Boot 3.2
 - 프레임워크 지원 기간을 비교해봤을 때 추후 마이그레이션 비용을 고려하여 최신 버전이 Spring Boot 3.2.4 사용했습니다.
 - Spring Boot 3.0 부터는 Spring Framework 6.0 이상의 버전을 사용하고, Java 17 이상의 버전만 호환하기 때문에 Java 17을 사용했습니다.
 
 <br>
-
-## R2DBC
-- JPA는 block I/o라 API 자체가 block이 되기 때문에, nonblocking i/o로 되는 R2DBC 사용
 
 ## JPA & QueryDsl
 - 추후 확장성을 고려하였을 때 DB에 종속이지 않은 JPA로 비즈니스 로직을 구성하는게 좋다고 판단했습니다.
@@ -28,13 +22,26 @@ r2dbc, elastic search, spring webflux, quartz
 
 <br>
 
+## Spring WebFlux
+- Gateway MS는 제일 앞단에 존재하는 마이크로 서비스이므로, Nginx Ingress Controller로 부터 모든 API 요청을 받게 됩니다.
+- Gateway MS는 공통 인증 로직을 수행하기 때문에 서비스 장애가 발생해서는 안되며, 빠른 속도를 필요로합니다.
+- 따라서, 대용량 트래픽에 대해서 Spring MVC(Servelt API)보다는 Nonblocking 처리하는 Spring Webflux(Reactor API)를 사용하는 것이 좋다고 판단했습니다. 
+
+<br>
+
+## R2DBC
+- JPA는 기본적으로 Blocking I/O 입니다.
+- Webflux 기반에서 JPA를 사용하면 데이터베이스 부분에서 Block이 되고, 그동안 thread가 기다리게 됩니다.
+- 따라서, 비동기 환경에서 JPA를 사용하면 Blocking 되기 때문에 NonBlocking API를 제공하는 R2DBC를 사용하는 것이 좋다고 판단했습니다.
+
+<br>
+
 ## Spring Cloud
-- MSA 환경에서 클라이언트 요청을 알맞은 마이크로 서비스로 라우팅하는 API 게이트웨이 역할로서 좋다고 판단하여 사용했습니다. 
-- 네트워크 레벨에서 동작하는 Ingress Controller보다 인증, 권한 부여, 데이터 변환 등을 이용할 수 있어서 사용했습니다.
-- 기본 nginx controller를 사용했을 때 공통 인증 방식(토큰 인증)을 구현하기 위해서는 커스텀이 필요하다.
-- 공통 인증 api 게이트웨이로서 사용하기 위해 spring cloud를 사용했습니다. 
-- 현재 사용할 수 있는 기술스택으로 구현할 수 있는 방법으로 spring cloud가 적합하다고 판단하여 사용했습니다. 
-- gateway는 제일 앞단에 존재하는 Ms로, 서비스가 죽으면 안되며 빠른 속도를 필요로한다. nonblocking api로 구현하기 위해 webflux를 사용했습니다. 
+- 현재 사용할 수 있는 기술스택으로 API 게이트워이를 구현할 수 있는 방법으로 Spring Cloud가 적합하다고 판단하여 사용했습니다. 
+  - 네트워크 레벨에서 동작하는 Ingress Controller보다 인증, 권한 부여, 데이터 변환 등을 이용할 수 있기 때문입니다.
+- 공통 인증 API 게이트웨이로서 사용하기 위해 Spring Cloud를 사용했습니다. 
+  - Nginx Ingress Controller를 사용했을 때 공통 인증 방식(토큰 인증)을 구현하기 위해서는 커스텀이 필요하다.
+- 이처럼 MSA 환경에서 클라이언트 요청을 알맞은 마이크로 서비스로 라우팅하는 API 게이트웨이 역할로서 좋다고 판단하여 사용했습니다. 
 
 <br>
 
@@ -55,21 +62,28 @@ r2dbc, elastic search, spring webflux, quartz
 - 분산환경에서 인증 코드의 동기화를 위해서 외부 DB에 저장해야하는 것이 좋다고 생각했습니다.
 - 이메일 인증 코드는 단기 데이터로 In-Memory DB인 Redis가 적합하다고 생각했습니다.
 - 추가적으로 각 Key마다 TTL(Time To Live)을 설정하여 일정 시간 이후 무효화시킬 수 있습니다.
-
 - 복수 Pod에서 실행되는 단일 서비스에 대한 트랙잭션을 보장위해 사용했습니다. 
-- 각 마이크로 서비스의 여러 Pod에 대한 트랜잭션을 보장하기 위해 사용했습니다.
+- 이처럼 단기 데이터의 보관, 빠른 접관과 분산환 경에서 장애 복구에 대한 트랜잭션을 보장하기 위해 Redis 도입을 결정했습니다.
 
 <br>
 
 ## Kafka
-- 여러 마이크로 서비스들(호텔, 결제, 경매, 예약)에 걸쳐서 처리되는 트랜잭션을 원자성있게 제어하기 위해 사용했습니다.
-## ㅁㄴㅇ
-- 
+- 예약, 경매 기능은 여러 마이크로 서비스들(호텔, 결제, 경매, 예약)간 결합도가 높습니다. 
+- 하지만, MSA 환경에서는 각 마이크로 서비스들 간의 결합도가 낮아야합니다. 
+- 만약 여러 마이크로 서비스들 간 HTTP 기반의 REST 통신을 하게 되면 요청과 응답 사이에 지연이 발생하고 누적이 되면 성능 저하를 초래합니다.
+- 이러한 문제점을 해결하기 위해서 데이터 송수신을 비동기로 처리한다는 점과 여러 마이크로 서비시들에 걸쳐서 처리되는 트랜잭션을 원자성있게 제어하기 위해 Kafka 도입을 결정했습니다.
+
+<br>
+
+## Quartz
+- 객실 예약 상태는 결제 대기, 결제 상태, 체크인 전, 종료된 예약 등 다양합니다.
+- 예약 상태는 일정한 시간(종료 시간)에 상태 변경하기 위해서 Quartz 라이브러리의 사용을 도입했습니다. 
 
 
 <br>
 
 ## Elasticsearch
-- 전문검색에 대한 이슈 해결하기 위함
-- 경매나 예약 기능에 대해서 하나의 DB모델로 사용하면 데이터 조회 시 여러 DB에 대한 조인이 불가능하기 때문에, Read DB 서버의 역할을 하는 Elasticsearch를 사용했다.
+- Maria DB에서 전문 검색에 대한 이슈를 해결하기 위해 오픈 소스 검색엔진인 Elasticsearch를 도입하기로 결정했습니다.
+- 마이크로 서비스 별 독립적인 DB를 가진다고 가정한다면, DB모델로 사용하면 데이터 조회 시 여러 DB에 대한 조인이 불가능합니다.
+- 이러한 한계점을 극복하기 위해 Read DB 서버의 역할을 하는 Elasticsearch를 사용했습니다.
 
