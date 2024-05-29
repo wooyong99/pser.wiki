@@ -3,6 +3,9 @@
 <img width="765" alt="image" src="https://github.com/wooyong99/pser/assets/85385921/c4d0a655-76cb-4cde-9123-dd7436906462">
 </div>
 
+## 추가 사항
+r2dbc, elastic search, spring webflux, quartz
+
 ## Java 17 & Spring Boot 3.2
 - 프레임워크 지원 기간을 비교해봤을 때 추후 마이그레이션 비용을 고려하여 최신 버전이 Spring Boot 3.2.4 사용했습니다.
 - Spring Boot 3.0 부터는 Spring Framework 6.0 이상의 버전을 사용하고, Java 17 이상의 버전만 호환하기 때문에 Java 17을 사용했습니다.
@@ -23,6 +26,10 @@
 ## Spring Cloud
 - MSA 환경에서 클라이언트 요청을 알맞은 마이크로 서비스로 라우팅하는 API 게이트웨이 역할로서 좋다고 판단하여 사용했습니다. 
 - 네트워크 레벨에서 동작하는 Ingress Controller보다 인증, 권한 부여, 데이터 변환 등을 이용할 수 있어서 사용했습니다.
+- 기본 nginx controller를 사용했을 때 공통 인증 방식(토큰 인증)을 구현하기 위해서는 커스텀이 필요하다.
+- 공통 인증 api 게이트웨이로서 사용하기 위해 spring cloud를 사용했습니다. 
+- 현재 사용할 수 있는 기술스택으로 구현할 수 있는 방법으로 spring cloud가 적합하다고 판단하여 사용했습니다. 
+- gateway는 제일 앞단에 존재하는 Ms로, 서비스가 죽으면 안되며 빠른 속도를 필요로한다. nonblocking api로 구현하기 위해 webflux를 사용했습니다. 
 
 <br>
 
