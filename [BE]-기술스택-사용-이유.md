@@ -1,7 +1,9 @@
 ## [BE] 기술스택 및 사용 이유
 <div align="center">
-<img width="765" alt="image" src="https://github.com/wooyong99/pser/assets/85385921/c4d0a655-76cb-4cde-9123-dd7436906462">
+<img width="765" alt="image" src="https://github.com/wooyong99/pser/assets/85385921/bfbcd628-68b4-42f2-9ccb-6189d437caa9">
 </div>
+
+
 
 ## 추가 사항
 r2dbc, elastic search, spring webflux, quartz
@@ -43,7 +45,7 @@ r2dbc, elastic search, spring webflux, quartz
 
 <br>
 
-## MySQL
+## MariaDB
 - 팀원들이 가장 많이 사용해보고 익숙하다는 점을 고려해서 사용했습니다.
 - 무료료 사용할 수 있는 데이터베이스라는 점을 고려해서 사용했습니다.
 
