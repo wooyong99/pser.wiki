@@ -1,4 +1,4 @@
-## [FE] 기술 스택 및 사용 이유
+# [FE] 기술 스택 및 사용 이유
 
 <div align="center">
 <img width="811" alt="image" src="https://github.com/wooyong99/pser/assets/85385921/27401f8e-939d-4300-aefd-78a3f46168aa">
