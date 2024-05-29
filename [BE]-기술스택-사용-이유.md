@@ -12,6 +12,9 @@ r2dbc, elastic search, spring webflux, quartz
 
 <br>
 
+## R2DBC
+- JPA는 block I/o라 API 자체가 block이 되기 때문에, nonblocking i/o로 되는 R2DBC 사용
+
 ## JPA & QueryDsl
 - 추후 확장성을 고려하였을 때 DB에 종속이지 않은 JPA로 비즈니스 로직을 구성하는게 좋다고 판단했습니다.
 - JPA와 함께 QueryDsl을 사용한다면 동적 쿼리 작성과 복잡한 쿼리를 다룸에 있어서도 좋은 개발 효율을 볼 수 있다고 판단했습니다.
@@ -51,8 +54,19 @@ r2dbc, elastic search, spring webflux, quartz
 - 이메일 인증 코드는 단기 데이터로 In-Memory DB인 Redis가 적합하다고 생각했습니다.
 - 추가적으로 각 Key마다 TTL(Time To Live)을 설정하여 일정 시간 이후 무효화시킬 수 있습니다.
 
+- 복수 Pod에서 실행되는 단일 서비스에 대한 트랙잭션을 보장위해 사용했습니다. 
+- 각 마이크로 서비스의 여러 Pod에 대한 트랜잭션을 보장하기 위해 사용했습니다.
+
 <br>
 
 ## Kafka
+- 여러 마이크로 서비스들(호텔, 결제, 경매, 예약)에 걸쳐서 처리되는 트랜잭션을 원자성있게 제어하기 위해 사용했습니다.
+- 
 
+
+<br>
+
+## Elasticsearch
+- 전문검색에 대한 이슈 해결하기 위함
+- 경매나 예약 기능에 대해서 하나의 DB모델로 사용하면 데이터 조회 시 여러 DB에 대한 조인이 불가능하기 때문에, Read DB 서버의 역할을 하는 Elasticsearch를 사용했다.
 
