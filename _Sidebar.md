@@ -1,6 +1,7 @@
 # 🌊 피서
 ## 🏠 메인페이지
 - [🙌 서비스 소개](https://github.com/wooyong99/pser/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%86%8C%EA%B0%9C)
+- [💬 킥오프 미팅]()
 - [🚀 기능 명세서](https://github.com/wooyong99/pser/wiki/%EA%B8%B0%EB%8A%A5-%EB%AA%85%EC%84%B8)
 - [🔗 Git 브랜치 전략](https://github.com/wooyong99/pser/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)
 
