@@ -8,6 +8,7 @@
 - [[BE] 코드 컨벤션](https://github.com/wooyong99/pser/wiki/%5BBE%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [[BE] 기술 스택 및 사용이유](https://github.com/wooyong99/pser/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0)
 - [[BE] ERD](https://github.com/wooyong99/pser/wiki/%5BBE%5D-ERD)
+- [[BE] 인프라 아키텍처]()
 
 ## 🎨 프론트엔드
 - [[FE] 코드 컨벤션](https://github.com/wooyong99/pser/wiki/%5BFE%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
